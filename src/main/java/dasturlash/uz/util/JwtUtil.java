@@ -14,8 +14,8 @@ import java.util.List;
 import java.util.Map;
 
 public class JwtUtil {
-    private static final int tokenLiveTime = 1000 * 60 * 2; // 1-day
-    private static final int refreshTokenLiveTime = 1000 * 3600 * 24 * 30; // 1-day
+    private static final int tokenLiveTime = 1000 * 60 * 60 * 24; // 1-day
+    private static final int refreshTokenLiveTime = 1000 * 3600 * 24 * 30; // 30-day
     private static final String secretKey = "veryLongSecretmazgillattayevlasharaaxmojonjinnijonsurbetbekkiydirhonuxlatdibekloxovdangasabekochkozjonduxovmashaynikmaydagapchishularnioqiganbolsangizgapyoqaniqsizmazgi";
 
     public static String encode(Long id, String username, List<ProfileRoleEnum> roles) {

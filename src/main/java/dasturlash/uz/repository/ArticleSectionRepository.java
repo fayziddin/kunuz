@@ -12,22 +12,21 @@ import org.springframework.data.repository.PagingAndSortingRepository;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
-import java.util.UUID;
-
 @Repository
-public interface ArticleSectionRepository extends CrudRepository<ArticleSectionEntity, Long>, PagingAndSortingRepository<ArticleSectionEntity, Long> {
+public interface ArticleSectionRepository extends CrudRepository<ArticleSectionEntity, String>, PagingAndSortingRepository<ArticleSectionEntity, String> {
 
     @Transactional
     @Modifying
     @Query("delete from ArticleSectionEntity where articleId = ?1")
-    void deleteByIdArticleId(UUID articleId);
+    void deleteByIdArticleId(String articleId);
 
     @Query("select a.id as id, " +
             "a.title as title, " +
             "a.description as description, " +
             "a.imageId as imageId, " +
             "a.publishedDate as publishedDate " +
-            "from ArticleSectionEntity as s inner join ArticleEntity as a " +
-            "where s.sectionId = :sectionId")
+            "from ArticleSectionEntity as s inner join ArticleEntity as a on s.articleId = a.id " +
+            "where s.sectionId = :sectionId " +
+            "and a.visible = true ")
     Page<ArticleShortInfoMapper> findBySectionId(@Param("sectionId") Integer sectionId, PageRequest pageRequest);
 }

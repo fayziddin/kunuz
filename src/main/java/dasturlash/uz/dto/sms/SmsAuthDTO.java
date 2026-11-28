@@ -6,7 +6,7 @@ import lombok.Setter;
 @Getter
 @Setter
 public class SmsAuthDTO {
-    private String username;
+    private String login;
     private String password;
 
 }

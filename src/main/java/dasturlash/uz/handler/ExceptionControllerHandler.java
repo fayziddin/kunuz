@@ -1,6 +1,7 @@
 package dasturlash.uz.handler;
 
 import io.jsonwebtoken.ExpiredJwtException;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
@@ -54,5 +55,11 @@ public class ExceptionControllerHandler extends ResponseEntityExceptionHandler {
     public ResponseEntity<?> handler(ExpiredJwtException e) {
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).
                 body(Map.of("error", "TOKEN_EXPIRED", "message", "JWT token expired"));
+    }
+
+    @ExceptionHandler({DataIntegrityViolationException.class})
+    public ResponseEntity<?> handler(DataIntegrityViolationException e) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).
+                body(e.getMessage());
     }
 }

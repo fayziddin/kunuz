@@ -10,10 +10,10 @@ import org.springframework.stereotype.Repository;
 import java.util.UUID;
 
 @Repository
-public interface ArticleCategoryRepository extends CrudRepository<ArticleCategoryEntity, Long> {
+public interface ArticleCategoryRepository extends CrudRepository<ArticleCategoryEntity, String> {
 
     @Transactional
     @Modifying
     @Query("delete from ArticleCategoryEntity where articleId = ?1")
-    void deleteByIdArticleId(UUID articleId);
+    void deleteByIdArticleId(String articleId);
 }

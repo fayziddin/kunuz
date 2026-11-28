@@ -58,7 +58,7 @@ public class SmsSenderService {
 
     private String login(){
         SmsAuthDTO dto = new SmsAuthDTO();
-        dto.setUsername(this.username);
+        dto.setLogin(this.username);
         dto.setPassword(this.password);
 
         String url = "http://localhost:8081/api/v1/client/auth/login";

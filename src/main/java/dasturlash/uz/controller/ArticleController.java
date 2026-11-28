@@ -8,11 +8,8 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
-
-import java.awt.print.Pageable;
-import java.util.List;
-import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/v1/article")
@@ -25,6 +22,7 @@ public class ArticleController {
     // Request: (title,description,content,imageId, regionId, categoryList[], sectionList[] )
     // Response: ArticleInfoDTO
     @PostMapping("")
+    @PreAuthorize("hasRole('MODERATOR')")
     public ResponseEntity<ArticleDTO> create(@Valid @RequestBody ArticleDTO request) {
         return ResponseEntity.ok(service.create(request));
     }
@@ -33,8 +31,9 @@ public class ArticleController {
     // Request: (title,description,content,imageId, regionId, categoryList[], sectionList[])
     // Response: ArticleInfoDTO
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('MODERATOR')")
     public ResponseEntity<ArticleDTO> update(@Valid @RequestBody ArticleDTO request,
-                                          @PathVariable UUID id) {
+                                             @PathVariable String id) {
         return ResponseEntity.ok(service.update(id, request));
     }
 
@@ -42,7 +41,8 @@ public class ArticleController {
     // Request: id
     // Response: "Message"
     @DeleteMapping("/{id}")
-    public ResponseEntity<Boolean> delete(@PathVariable UUID id) {
+    @PreAuthorize("hasRole('MODERATOR')")
+    public ResponseEntity<Boolean> delete(@PathVariable String id) {
         return ResponseEntity.ok(service.delete(id));
     }
 
@@ -50,8 +50,8 @@ public class ArticleController {
     // Request: id, (status)
     // Response: "Message"
     @PatchMapping("/{id}/status")
-    public ResponseEntity<Boolean> changeStatus(@PathVariable UUID id,
-                                                @Valid @RequestBody ArticleStatusDTO request){
+    public ResponseEntity<Boolean> changeStatus(@PathVariable String id,
+                                                @Valid @RequestBody ArticleStatusDTO request) {
         return ResponseEntity.ok(service.changeStatus(id, request));
     }
 
@@ -62,7 +62,7 @@ public class ArticleController {
     @GetMapping("/by-section")
     public ResponseEntity<PageImpl<ArticleShortInfoMapper>> getBySectionId(@RequestParam(value = "section_id") Integer sectionId,
                                                                            @RequestParam(value = "page", defaultValue = "1") Integer page,
-                                                                           @RequestParam(value = "size", defaultValue = "50") Integer size){
-        return ResponseEntity.ok(service.getBySectionId(sectionId, page-1, size));
+                                                                           @RequestParam(value = "size", defaultValue = "50") Integer size) {
+        return ResponseEntity.ok(service.getBySectionId(sectionId, page - 1, size));
     }
 }

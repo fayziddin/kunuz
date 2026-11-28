@@ -1,20 +1,23 @@
 package dasturlash.uz.util;
 
-import dasturlash.uz.dto.auth.JwtDTO;
-import io.jsonwebtoken.JwtException;
+import dasturlash.uz.config.CustomUserDetails;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 
 public class SecurityUtil {
 
-    public static JwtDTO getProfile(String token){
-        try{
-            String jwt = token.substring(7);
-            return JwtUtil.decode(jwt);
-        }catch (JwtException e){
-            throw new RuntimeException("Jwt not valid");
-        }
-    }
+//    public static ProfileEntity getCurrentEntity() {
+//        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+//        CustomUserDetails user = (CustomUserDetails) authentication.getPrincipal();
+//        // System.out.println(user.getUsername());
+//        //Collection<GrantedAuthority> roles = (Collection<GrantedAuthority>) user.getAuthorities();
+//        // Collection<? extends GrantedAuthority> authorities = user.getAuthorities();
+//        return user.getProfile();
+//    }
 
-    public static String getProfileId(String token){
-        return getProfile(token).getId();
+    public static Long getCurrentUserId() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        CustomUserDetails user = (CustomUserDetails) authentication.getPrincipal();
+        return user.getId();
     }
 }

@@ -8,8 +8,6 @@ import lombok.Setter;
 
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Set;
-import java.util.UUID;
 
 @Getter
 @Setter
@@ -23,7 +21,7 @@ public class ArticleEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     @Column(name = "id")
-    private UUID id;
+    private String id;
 
     @Column(name = "title", nullable = false)
     private String title;
@@ -38,7 +36,7 @@ public class ArticleEntity {
     private Integer sharedCount;
 
     @Column(name = "image_id")
-    private Long imageId;
+    private String imageId;
 
     @Column(name = "region_id")
     private Integer regionId;

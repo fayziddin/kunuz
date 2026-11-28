@@ -7,14 +7,13 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
 public class ArticleCategoryService {
     private final ArticleCategoryRepository repository;
 
-    public void create(UUID articleId, Integer[] categoryIds){
+    public void create(String articleId, Integer[] categoryIds){
         List<ArticleCategoryEntity> entityList = new ArrayList<>();
         for(Integer id:categoryIds){
             ArticleCategoryEntity entity = new ArticleCategoryEntity();
@@ -25,18 +24,18 @@ public class ArticleCategoryService {
         repository.saveAll(entityList);
     }
 
-    public void create(UUID articleId, Integer categoryId){
+    public void create(String articleId, Integer categoryId){
         ArticleCategoryEntity entity = new ArticleCategoryEntity();
         entity.setArticleId(articleId);
         entity.setCategoryId(categoryId);
         repository.save(entity);
     }
 
-    public void deleteByArticleId(UUID articleId){
+    public void deleteByArticleId(String articleId){
         repository.deleteByIdArticleId(articleId);
     }
 
-    public void save(UUID articleId, Integer[] categoryIds){
+    public void save(String articleId, Integer[] categoryIds){
         deleteByArticleId(articleId);
         create(articleId, categoryIds);
     }

@@ -1,36 +1,37 @@
 package dasturlash.uz.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import dasturlash.uz.enums.ArticleStatusEnum;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.time.LocalDateTime;
-import java.util.UUID;
-
 @Setter
 @Getter
 public class ArticleDTO {
     // title,description,content,imageId, regionId, categoryList[], sectionList[]
-    private UUID id;
+    private String id;
 
     @NotBlank(message = "Title is required")
     private String title;
 
+    @NotBlank(message = "Description is required")
     private String description;
 
     @NotBlank(message = "Content is required")
     private String content;
 
     @JsonProperty("image_id")
-    private Long imageId;
+    private String imageId;
 
     @NotNull(message = "Region is required")
     @JsonProperty("region_id")
     private Integer regionId;
+
+    @NotNull(message = "ReadTime required")
+    @JsonProperty("read_time")
+    private Integer readTime; // in second
 
     @NotNull(message = "category_list is required")
     @JsonProperty("category_list")
