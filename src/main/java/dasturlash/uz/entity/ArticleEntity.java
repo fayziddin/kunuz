@@ -41,21 +41,21 @@ public class ArticleEntity {
     @Column(name = "region_id")
     private Integer regionId;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "region_id", nullable = false, updatable = false, insertable = false)
     private RegionEntity region;
 
     @Column(name = "moderator_id")
     private Long moderatorId;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "moderator_id", updatable = false, insertable = false)
     private ProfileEntity moderator;
 
     @Column(name = "publisher_id")
     private Long publisherId;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "publisher_id", updatable = false, insertable = false)
     private ProfileEntity publisher;
 
